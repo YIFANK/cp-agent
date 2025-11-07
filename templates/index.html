@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competitive Programming Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header>
+      <h1>Competitive Programming Agent</h1>
+      <p>Turn your rough idea into a ready-to-judge problem package.</p>
+    </header>
+    <main>
+      <section class="controls">
+        <form id="agent-form">
+          <label>
+            Draft Statement
+            <textarea id="draft" name="draft" rows="10" required></textarea>
+          </label>
+          <label>
+            Tags (comma separated)
+            <input id="tags" name="tags" placeholder="graphs, dp, greedy" />
+          </label>
+          <label>
+            Difficulty
+            <input id="difficulty" name="difficulty" placeholder="Easy / Medium / Hard" />
+          </label>
+          <label>
+            Additional Notes
+            <textarea id="notes" name="notes" rows="4"></textarea>
+          </label>
+          <label>
+            Tone
+            <select id="tone" name="tone">
+              <option value="professional" selected>Professional</option>
+              <option value="friendly">Friendly</option>
+            </select>
+          </label>
+          <label>
+            Model
+            <input id="model" name="model" placeholder="gpt-4o-mini" />
+          </label>
+          <label>
+            API Base URL
+            <input id="apiBase" name="apiBase" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label>
+            API Key
+            <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." />
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="useMock" />
+            Use mock response
+          </label>
+          <div class="actions">
+            <button type="submit">Generate Package</button>
+          </div>
+        </form>
+      </section>
+      <section class="results">
+        <h2>Markdown Output</h2>
+        <pre id="markdown"></pre>
+        <h2>Raw JSON</h2>
+        <pre id="json"></pre>
+        <div id="error" role="alert"></div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Configure your API key above. Nothing is stored server-side; keys are used only for the
+        current request.
+      </p>
+    </footer>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

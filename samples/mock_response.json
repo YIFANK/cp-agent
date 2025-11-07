@@ -1,0 +1,14 @@
+{
+  "refined_statement": "You are given an array ...",
+  "input_format": "First line contains n ...",
+  "output_format": "Print the answer ...",
+  "constraints": "1 <= n <= 2e5 ...",
+  "scoring_notes": "Subtask 1 (20 points): ...",
+  "sample_tests": "Sample Input:\n1\n\nSample Output:\n1\n\nExplanation: ...",
+  "generator": "```python\nimport random\n\nif __name__ == '__main__':\n    pass\n```",
+  "validator": "```python\nimport sys\n\nif __name__ == '__main__':\n    pass\n```",
+  "reference_solution": "```python\ndef solve():\n    pass\n\nif __name__ == '__main__':\n    solve()\n```",
+  "explanation": "Key idea is ...",
+  "tags": ["graphs", "shortest paths"],
+  "difficulty": "Medium"
+}
