@@ -1,0 +1,20 @@
+[project]
+name = "cp-agent"
+version = "0.1.0"
+description = "Competitive programming assistant agent"
+authors = [{name = "CP Agent"}]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.26",
+    "python-dotenv>=1.0",
+    "Flask>=3.0"
+]
+
+[project.scripts]
+cp-agent = "cp_agent.cli:main"
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
