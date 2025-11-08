@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+cp_agent/__init__.py
+cp_agent/agent.py
+cp_agent/cli.py
+cp_agent/config.py
+cp_agent/llm.py
+cp_agent/prompt.py
+cp_agent.egg-info/PKG-INFO
+cp_agent.egg-info/SOURCES.txt
+cp_agent.egg-info/dependency_links.txt
+cp_agent.egg-info/entry_points.txt
+cp_agent.egg-info/requires.txt
+cp_agent.egg-info/top_level.txt

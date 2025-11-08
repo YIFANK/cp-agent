@@ -1,0 +1,2 @@
+[console_scripts]
+cp-agent = cp_agent.cli:main

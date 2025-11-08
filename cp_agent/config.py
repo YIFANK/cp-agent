@@ -3,11 +3,34 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# Try to find .env file in multiple locations:
+# 1. Current working directory (where user runs the command)
+# 2. Source project root (for development)
+# 3. Search upward from current directory (default dotenv behavior)
+import os
+
+# First, try current working directory
+_cwd_env = Path(os.getcwd()) / ".env"
+if _cwd_env.exists():
+    load_dotenv(_cwd_env)
+else:
+    # Try source project root (when running from source)
+    try:
+        _source_root = Path(__file__).parent.parent  # Go from config.py -> cp_agent -> project root
+        _source_env = _source_root / ".env"
+        if _source_env.exists():
+            load_dotenv(_source_env)
+        else:
+            # Fallback: search upward from current directory (default dotenv behavior)
+            load_dotenv()
+    except Exception:
+        # If anything fails, just use default behavior
+        load_dotenv()
 
 
 @dataclass(slots=True)
@@ -23,8 +46,25 @@ class AgentSettings:
     @classmethod
     def from_env(cls) -> "AgentSettings":
         """Build settings from the current environment variables."""
-
-        from os import getenv
+        # Ensure .env is loaded (in case it wasn't loaded at import time)
+        # Try current working directory first
+        from os import getenv, getcwd
+        
+        _cwd_env = Path(getcwd()) / ".env"
+        if _cwd_env.exists():
+            load_dotenv(_cwd_env, override=False)  # override=False to not overwrite existing env vars
+        else:
+            # Try source project root
+            try:
+                _source_root = Path(__file__).parent.parent
+                _source_env = _source_root / ".env"
+                if _source_env.exists():
+                    load_dotenv(_source_env, override=False)
+                else:
+                    # Fallback: search upward from current directory
+                    load_dotenv(override=False)
+            except Exception:
+                load_dotenv(override=False)
 
         return cls(
             api_key=getenv("OPENAI_API_KEY"),

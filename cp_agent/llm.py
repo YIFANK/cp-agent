@@ -46,28 +46,29 @@ class OpenAIClient(LLMClient):
         if settings.extra_headers:
             headers.update(settings.extra_headers)
 
+        # Use OpenAI Chat Completions API format
         payload: Dict[str, Any] = {
             "model": model or settings.model,
-            "input": prompt,
+            "messages": [{"role": "user", "content": prompt}],
             "temperature": temperature,
         }
         if response_format:
             payload["response_format"] = response_format
 
-        url = settings.api_base.rstrip("/") + "/responses"
+        url = settings.api_base.rstrip("/") + "/chat/completions"
         with httpx.Client(timeout=self._timeout) as client:
             response = client.post(url, headers=headers, json=payload)
             response.raise_for_status()
             data = response.json()
 
+        # Handle standard OpenAI Chat Completions response
+        if "choices" in data and len(data["choices"]) > 0:
+            return data["choices"][0]["message"]["content"]
+
+        # Fallback: try Responses API format (for custom/compatible APIs)
         if "output" in data:
-            # Responses API
             chunks = data["output"]
             return "".join(part.get("content", "") for part in chunks)
-
-        if "choices" in data:
-            # Chat completions compatibility
-            return data["choices"][0]["message"]["content"]
 
         raise RuntimeError("Unexpected response payload from the OpenAI API")
 

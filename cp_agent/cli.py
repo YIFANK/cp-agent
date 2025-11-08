@@ -90,15 +90,8 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         "refined_statement": result.refined_statement,
         "input_format": result.input_format,
         "output_format": result.output_format,
-        "constraints": result.constraints,
-        "scoring_notes": result.scoring_notes,
-        "sample_tests": result.sample_tests,
         "generator": result.generator,
         "validator": result.validator,
-        "reference_solution": result.reference_solution,
-        "explanation": result.explanation,
-        "tags": list(result.tags),
-        "difficulty": result.difficulty,
     }
 
     if args.output:

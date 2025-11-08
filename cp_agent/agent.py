@@ -18,15 +18,8 @@ class AgentResult:
     refined_statement: str
     input_format: str
     output_format: str
-    constraints: str
-    scoring_notes: str
-    sample_tests: str
     generator: str
     validator: str
-    reference_solution: str
-    explanation: str
-    tags: Iterable[str]
-    difficulty: str
 
 
 class GenerationError(RuntimeError):
@@ -90,15 +83,8 @@ class CompetitiveProgrammingAgent:
             "refined_statement",
             "input_format",
             "output_format",
-            "constraints",
-            "scoring_notes",
-            "sample_tests",
             "generator",
             "validator",
-            "reference_solution",
-            "explanation",
-            "tags",
-            "difficulty",
         }
         missing = required_keys - payload.keys()
         if missing:
@@ -110,15 +96,8 @@ class CompetitiveProgrammingAgent:
             refined_statement=payload["refined_statement"],
             input_format=payload["input_format"],
             output_format=payload["output_format"],
-            constraints=payload["constraints"],
-            scoring_notes=payload["scoring_notes"],
-            sample_tests=payload["sample_tests"],
             generator=payload["generator"],
             validator=payload["validator"],
-            reference_solution=payload["reference_solution"],
-            explanation=payload["explanation"],
-            tags=payload.get("tags", []),
-            difficulty=payload["difficulty"],
         )
 
     def as_markdown(self, result: AgentResult) -> str:
@@ -128,14 +107,8 @@ class CompetitiveProgrammingAgent:
             "Problem Statement": result.refined_statement,
             "Input": result.input_format,
             "Output": result.output_format,
-            "Constraints": result.constraints,
-            "Scoring Notes": result.scoring_notes,
-            "Sample Tests": result.sample_tests,
             "Generator": result.generator,
             "Validator": result.validator,
-            "Reference Solution": result.reference_solution,
-            "Editorial": result.explanation,
-            "Metadata": f"Tags: {', '.join(result.tags)}\nDifficulty: {result.difficulty}",
         }
 
         return "\n\n".join(f"## {title}\n\n{body}" for title, body in sections.items())

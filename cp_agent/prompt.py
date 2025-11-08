@@ -27,24 +27,26 @@ def build_user_prompt(
 
     sections = [
         "You will receive a draft competitive programming problem statement.",
-        "Rewrite it as a complete problem package ready for a programming contest.",
+        "Rewrite it as a complete problem statement ready for a programming contest. Write the generator and validator in c++ using testlib.h library.",
+        "Write the statement, input_format, output_format, constraints in latex format.",
+        "For the problem statement, flavor it with a story about Busy Beaver, which is our contest Mascot. Make the story engaging and interesting."
         "Produce a JSON object with the following keys:",
         (
-            "refined_statement, input_format, output_format, constraints, scoring_notes, sample_tests,"
-            " generator, validator, reference_solution, explanation, tags, difficulty."
+            "refined_statement, input_format, output_format, constraints"
+            " generator, validator."
         ),
     ]
 
-    if tags:
-        sections.append(
-            "Focus on the following topical tags: "
-            + ", ".join(sorted(tags))
-            + "."
-        )
-    if difficulty:
-        sections.append(f"Target overall difficulty: {difficulty}.")
-    if additional_notes:
-        sections.append("Additional setter notes: \n" + additional_notes.strip())
+    # if tags:
+    #     sections.append(
+    #         "Focus on the following topical tags: "
+    #         + ", ".join(sorted(tags))
+    #         + "."
+    #     )
+    # if difficulty:
+    #     sections.append(f"Target overall difficulty: {difficulty}.")
+    # if additional_notes:
+    #     sections.append("Additional setter notes: \n" + additional_notes.strip())
 
     sections.append("Draft statement: \n" + dedent(draft_statement).strip())
     sections.append(

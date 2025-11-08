@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: cp-agent
+Version: 0.1.0
+Summary: Competitive programming assistant agent
+Author: CP Agent
+Requires-Python: >=3.10
+Requires-Dist: httpx>=0.26
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: Flask>=3.0

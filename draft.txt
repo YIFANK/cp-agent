@@ -1,0 +1,1 @@
+You are given a positive integer x ≤ 10^(10^5) written in base-b (1 ≤ b ≤ 10^5). Find positive integers y, z ≤ 10^(10^6) such that x + y = z and y and z have the same multiset of base-b digits (they cannot have leading zeroes), or say they don't exist. 
